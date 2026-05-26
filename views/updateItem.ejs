@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UPDATE ITEM</title>
+  </head>
+  <body>
+    <h1>정보 수정</h1>
+    <form id="updateDataFrom">
+      <input type="text" value="<%= car._id %>" hidden name="id" />
+      <div>
+        <label for="name">이름: </label
+        ><input type="text" id="name" name="name" value="<%= car.name %>" />
+      </div>
+      <div>
+        <label for="price">가격: </label
+        ><input type="text" id="price" name="price" value="<%= car.price %>" />
+      </div>
+      <div>
+        <label for="year">연도: </label
+        ><input type="text" id="year" name="year" value="<%= car.year %>" />
+      </div>
+      <div>
+        <label for="company">회사: </label
+        ><input
+          type="text"
+          id="company"
+          name="company"
+          value="<%= car.company %>"
+        />
+      </div>
+      <div>
+        <label for="description">설명: </label
+        ><input
+          type="text"
+          id="description"
+          name="description"
+          value="<%= car.description %>"
+        />
+      </div>
+      <button type="submit">변경하기</button>
+      <button type="button"><a href="/">취소하기</a></button>
+    </form>
+
+    <script>
+      const form = document.querySelector("#updateDataFrom");
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const data = {
+          _id: Number(form.id.value),
+          name: form.name.value,
+          price: form.price.value,
+          year: Number(form.year.value),
+          company: form.company.value,
+          description: form.description.value,
+        };
+
+        const response = await fetch("/api/updateItem", {
+          method: "PUT",
+          body: JSON.stringify(data),
+          headers: {
+            "Content-Type": "application/json",
+          },
+        });
+
+        if (response.status === 200) {
+          location.href = "/";
+        }
+      });
+    </script>
+  </body>
+</html>
